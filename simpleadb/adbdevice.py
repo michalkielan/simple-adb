@@ -35,7 +35,7 @@ class AdbDevice:
     """
 
     def __init__(self, device_id: str, port: Optional[int] = None, **kwargs):
-        options_path = kwargs.get("path")
+        options_path = kwargs.pop("path", None)
         self.__adb_path = options_path if options_path else adbcmds.ADB
         if port is not None or device_id == "localhost" or is_valid_ip(device_id):
             self.__id = device_id + ":" + str(port) if port is not None else device_id
