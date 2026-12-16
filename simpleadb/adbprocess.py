@@ -89,19 +89,18 @@ class AdbProcess:
     def check_output(self, args: List[str], **kwargs) -> str:
         """Call adb subprocess.
 
-        :param List[str] prop: Arguments.
+        :param List[str] args: Arguments.
         :keyword str timeout: Timeout in sec.
         :raise: AdbCommandError: When failed.
         :return: Process output.
         """
-        cmd = []
         cmd_args = [self.adb_path]
         if self.device_id is not None:
             cmd_args += [self.create_use_on_device_arg()]
         cmd_args += args
         cmd = " ".join(arg for arg in cmd_args if arg is not None)
         kwargs.setdefault("shell", True)
-        kwargs.setdefault("universal_newlines", True)
+        kwargs.setdefault("text", True)
         kwargs.setdefault("stderr", subprocess.STDOUT)
         try:
             return subprocess.check_output(cmd, **kwargs).rstrip("\n\r")

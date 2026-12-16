@@ -23,7 +23,8 @@ class AdbDevice:
     given serial.
 
     :param str device_id: Device ID or Host address.
-    :param Optional[int] port: Port, default is 5555.
+    :param Optional[int] port: Port. If set or ``device_id`` is an IP
+        address/localhost, the device is connected first.
     :keyword str path: Adb binary path.
 
     :example:
@@ -314,14 +315,14 @@ class AdbDevice:
     def uninstall(self, package: str) -> None:
         """Remove app package from the device.
 
-        :param str apk: Package name.
+        :param str package: Package name.
         :raise: AdbCommandError: When failed.
 
         :example:
 
         >>> import simpleadb
         >>> device = simpleadb.AdbDevice('emulator-5554')
-        >>> device.uninstall('dummy.apk')
+        >>> device.uninstall('com.dummy.app')
         """
         cmd = []
         cmd.append(adbcmds.UNINSTALL)
@@ -446,7 +447,6 @@ class AdbDevice:
 
         :param str intent: Intent argument.
         :raise: AdbCommandError: When failed.
-        :rtype: int
 
         :example:
 
@@ -570,7 +570,6 @@ class AdbDevice:
 
         >>> import simpleadb
         >>> device = simpleadb.AdbDevice('emulator-5554')
-        >>> device.push('dummy_file.txt', '/sdcard/Downloads/')
         >>> device.pull('/sdcard/Downloads/dummy_file.txt')
         >>> device.pull('/sdcard/Downloads/dummy_file.txt', '/tmp')
         """
@@ -667,8 +666,6 @@ class AdbDevice:
 
         :param Union[[int, str] port: Port.
         :raise: AdbCommandError: When failed.
-        :return: 0 if success, otherwise error code.
-        :rtype: int
 
         :example:
 
