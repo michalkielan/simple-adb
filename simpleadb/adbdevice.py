@@ -52,10 +52,9 @@ class AdbDevice:
         return self.__str__()
 
     def __eq__(self, other):
+        if not isinstance(other, AdbDevice):
+            return NotImplemented
         return self.get_id() == other.get_id()
-
-    def __ne__(self, other):
-        return not self.__eq__(other)
 
     def get_id(self) -> str:
         """Get target device id. Return the device id used in constructor.

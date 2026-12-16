@@ -2,6 +2,7 @@
 -----------------------------------------------------------------------------
 ### Fixed
 - wrong types errors
+- fixed various issues in AdbDevice
 
 ### Changed
 - replace deprecated macos-13 runner with macos-15-intel
