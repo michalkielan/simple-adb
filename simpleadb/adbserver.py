@@ -100,7 +100,8 @@ class AdbServer:
         """
         cmd = []
         cmd.append(adbcmds.DISCONNECT)
-        cmd.append(address + f":{port}" if port is not None else "")
+        if port is not None:
+            cmd.append(f"{address}:{port}")
         self.__adb_process.check_output(cmd)
 
     def start(self, port: Optional[Union[int, str]] = None) -> None:
