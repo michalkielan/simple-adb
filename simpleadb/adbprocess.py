@@ -107,6 +107,6 @@ class AdbProcess:
         try:
             return subprocess.check_output(cmd, **kwargs).rstrip("\n\r")
         except CalledProcessError as err:
-            raise AdbCommandError(self.device_id or "", "", err) from err
+            raise AdbCommandError(self.device_id or "", None, err) from err
         except TimeoutExpired as err:
             raise AdbCommandTimeoutExpired(self.device_id or "", err) from err
