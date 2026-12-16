@@ -108,7 +108,14 @@ class AdbDevice:
         cmd.append(adbcmds.SHELL)
         cmd.append("pidof")
         cmd.append(package_name)
-        return int(self.__adb_process.check_output(cmd))
+        output = self.__adb_process.check_output(cmd)
+        try:
+            return int(output)
+        except ValueError:
+            raise AdbCommandError(
+                self.get_id(),
+                f"Cannot get PID of package '{package_name}': {output}",
+            )
 
     def get_ip(self, iface: Optional[str] = "wlan0") -> str:
         """Return the device IP address.
