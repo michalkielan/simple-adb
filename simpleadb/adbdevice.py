@@ -241,7 +241,8 @@ class AdbDevice:
         cmd = []
         cmd.append(adbcmds.ROOT)
         output = self.__adb_process.check_output(cmd)
-        if ("cannot" or "unable") in output.lower():
+        lowered = output.lower()
+        if "cannot" in lowered or "unable" in lowered:
             raise AdbCommandError(self.get_id(), output)
         self.wait_for_device(timeout_sec)
 
