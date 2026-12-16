@@ -30,23 +30,23 @@ class AdbServer:
 
     def __init__(self, port: Optional[int] = None, **kwargs):
         options_path = kwargs.get("path")
-        adb_path = options_path if options_path else adbcmds.ADB
-        self.__adb_process = AdbProcess(None, adb_path)
+        self.__adb_path = options_path if options_path else adbcmds.ADB
+        self.__adb_process = AdbProcess(None, self.__adb_path)
         self.start(port)
 
-    def devices(self) -> List[str]:
+    def devices(self) -> List[adbdevice.AdbDevice]:
         """Get list connected adb devices.
 
         :raise: AdbCommandError: When failed.
-        :return: List of connected devices serial numbers.
-        :rtype: List[str]
+        :return: List of connected devices.
+        :rtype: List[AdbDevice]
 
         :Example:
 
         >>> import simpleadb
         >>> adb_server = simpleadb.AdbServer(5555)
         >>> adb_server.devices()
-        ['emulator-5554']
+        [emulator-5554]
         """
         cmd = []
         cmd.append(adbcmds.DEVICES)
@@ -56,12 +56,15 @@ class AdbServer:
             raise AdbCommandError("", "", err) from err
         devices = []
         devices_list = output.splitlines()
-        devices_list.pop(0)
+        if devices_list:
+            devices_list.pop(0)
         for line in devices_list:
             device = line.strip().split()
             if device:
                 device_id = device[0]
-                devices.append(adbdevice.AdbDevice(device_id))
+                devices.append(
+                    adbdevice.AdbDevice(device_id, path=self.__adb_path)
+                )
         return devices
 
     def connect(self, address, port: Optional[Union[int, str]] = 5555) -> None:
