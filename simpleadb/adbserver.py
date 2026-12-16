@@ -62,9 +62,7 @@ class AdbServer:
             device = line.strip().split()
             if device:
                 device_id = device[0]
-                devices.append(
-                    adbdevice.AdbDevice(device_id, path=self.__adb_path)
-                )
+                devices.append(adbdevice.AdbDevice(device_id, path=self.__adb_path))
         return devices
 
     def connect(self, address, port: Optional[Union[int, str]] = 5555) -> None:
