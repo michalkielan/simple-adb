@@ -4,6 +4,7 @@
 - wrong types errors
 - fixed various issues in AdbDevice
 - fixed AdbServer.devices return type
+- fixed malformed AdbCommandTimeoutExpired message
 
 ### Changed
 - replace deprecated macos-13 runner with macos-15-intel

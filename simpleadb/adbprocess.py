@@ -59,8 +59,10 @@ class AdbCommandTimeoutExpired(Exception):
         self.timeout_expired = timeout_expired
 
     def __str__(self):
-        return f'Command "{self.timeout_expired.cmd}" timed out after \
-            {self.timeout_expired.timeout} seconds.'
+        return (
+            f'Command "{self.timeout_expired.cmd}" timed out after '
+            f"{self.timeout_expired.timeout} seconds."
+        )
 
 
 class AdbProcess:
